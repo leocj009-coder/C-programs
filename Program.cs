@@ -1,15 +1,49 @@
-﻿
-using System;
+﻿using System;
 
-class Student
+class Animal
 {
-    public int rollNo;
-    public string name;
-
-    public void Display()
+    public void Eat()
     {
-        Console.WriteLine("Roll No : " + rollNo);
-        Console.WriteLine("Name    : " + name);
+        Console.WriteLine("Animal is Eating");
+    }
+}
+
+class Dog : Animal
+{
+    public void Bark()
+    {
+        Console.WriteLine("Dog is Barking");
+    }
+}
+
+
+interface IRun
+{
+    void Run();
+}
+
+
+interface ISwim
+{
+    void Swim();
+}
+
+
+class Puppy : Dog, IRun, ISwim
+{
+    public void Run()
+    {
+        Console.WriteLine("Puppy is Running");
+    }
+
+    public void Swim()
+    {
+        Console.WriteLine("Puppy is Swimming");
+    }
+
+    public void Play()
+    {
+        Console.WriteLine("Puppy is Playing");
     }
 }
 
@@ -17,12 +51,16 @@ class Program
 {
     static void Main(string[] args)
     {
-        Student s = new Student();
+        Puppy p = new Puppy();
 
-        s.rollNo = 101;
-        s.name = "leo dass";
+        p.Eat();
 
-        s.Display();
+        p.Bark();
+
+        p.Run();
+        p.Swim();
+
+        p.Play();
 
         Console.ReadKey();
     }
