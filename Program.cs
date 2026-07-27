@@ -1,23 +1,29 @@
-﻿using System;
+﻿
+using System;
 
-namespace SumOfTwoNumbers
+class Student
 {
-    class Program
+    public int rollNo;
+    public string name;
+
+    public void Display()
     {
-        static void Main(string[] args)
-        {
-            Console.Write("Enter first number: ");
-            int num1 = Convert.ToInt32(Console.ReadLine());
+        Console.WriteLine("Roll No : " + rollNo);
+        Console.WriteLine("Name    : " + name);
+    }
+}
 
-            Console.Write("Enter second number: ");
-            int num2 = Convert.ToInt32(Console.ReadLine());
+class Program
+{
+    static void Main(string[] args)
+    {
+        Student s = new Student();
 
-            int sum = num1 + num2;
+        s.rollNo = 101;
+        s.name = "leo dass";
 
-            Console.WriteLine("Sum = " + sum);
+        s.Display();
 
-            Console.WriteLine("Press any key to exit...");
-            Console.ReadKey();
-        }
+        Console.ReadKey();
     }
 }
